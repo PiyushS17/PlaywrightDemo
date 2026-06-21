@@ -1,0 +1,34 @@
+import { test, expect } from '@playwright/test';
+
+test('test demo app @sanity', async ({ page }) => {
+  await page.goto('https://todomvc.com/examples/react/dist/');
+  await page.getByTestId('text-input').click();
+  await page.getByTestId('text-input').press('CapsLock');
+  await page.getByTestId('text-input').fill('P');
+  await page.getByTestId('text-input').press('CapsLock');
+  await page.getByTestId('text-input').fill('Pictures');
+  await page.getByTestId('text-input').press('Enter');
+  await page.getByTestId('text-input').press('CapsLock');
+  await page.getByTestId('text-input').fill('C');
+  await page.getByTestId('text-input').press('CapsLock');
+  await page.getByTestId('text-input').fill('Cartoons');
+  await page.getByTestId('text-input').press('Enter');
+  await page.getByTestId('text-input').press('CapsLock');
+  await page.getByTestId('text-input').fill('P');
+  await page.getByTestId('text-input').press('CapsLock');
+  await page.getByTestId('text-input').fill('Program');
+  await page.getByTestId('text-input').press('Enter');
+  await page.getByTestId('text-input').press('CapsLock');
+  await page.getByTestId('text-input').fill('G');
+  await page.getByTestId('text-input').press('CapsLock');
+  await page.getByTestId('text-input').fill('Games');
+  await page.getByTestId('text-input').press('Enter');
+  await page.getByRole('listitem').filter({ hasText: 'Pictures' }).getByTestId('todo-item-toggle').check();
+  await page.getByRole('listitem').filter({ hasText: 'Program' }).getByTestId('todo-item-toggle').check();
+  await page.getByRole('link', { name: 'Completed' }).click();
+  await page.getByRole('link', { name: 'Active' }).click();
+  await expect(page.getByText('Cartoons')).toBeVisible();
+  await expect(page.getByTestId('todo-list')).toContainText('Games');
+  await page.getByRole('button', { name: 'Clear completed' }).click();
+  await page.getByRole('link', { name: 'All' }).click();
+});
